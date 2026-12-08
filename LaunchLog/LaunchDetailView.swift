@@ -50,6 +50,15 @@ struct LaunchDetailView: View {
 
     private func detailList(_ detail: LaunchDetail) -> some View {
         List {
+            if let imageUrl = detail.imageUrl,
+               let url = URL(string: imageUrl),
+               url.scheme?.lowercased() == "https",
+               url.host != nil {
+                Section {
+                    launchImage(url: url, credit: detail.imageCredit)
+                }
+            }
+
             Section("발사 정보") {
                 Text(detail.name)
                     .font(.headline)
@@ -76,6 +85,43 @@ struct LaunchDetailView: View {
                 Section("임무 설명") {
                     Text(missionDescription)
                 }
+            }
+        }
+    }
+
+    private func launchImage(url: URL, credit: String?) -> some View {
+        AsyncImage(url: url) { phase in
+            switch phase {
+            case .empty:
+                ProgressView("대표 이미지 불러오는 중")
+                    .frame(maxWidth: .infinity, minHeight: 96)
+            case .success(let image):
+                VStack(alignment: .leading, spacing: 8) {
+                    Color.clear
+                        .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                        .overlay {
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        }
+                        .clipped()
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("발사 대표 이미지")
+                        .accessibilityAddTraits(.isImage)
+
+                    if let credit = credit?.trimmingCharacters(in: .whitespacesAndNewlines),
+                       !credit.isEmpty {
+                        Text("이미지 출처 · \(credit)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            case .failure:
+                Label("대표 이미지를 불러오지 못했어요", systemImage: "photo")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            @unknown default:
+                EmptyView()
             }
         }
     }

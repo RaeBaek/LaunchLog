@@ -61,6 +61,8 @@ internal class LaunchLibraryApi(private val client: HttpClient) {
             launchServiceProviderName = launch.launchServiceProvider?.name,
             padName = launch.pad?.name,
             missionDescription = launch.mission?.description,
+            imageUrl = launch.image?.imageUrl,
+            imageCredit = launch.image?.credit,
         )
     }
 }
@@ -85,6 +87,7 @@ private data class LaunchDetailResponse(
     @SerialName("launch_service_provider") val launchServiceProvider: LaunchNameResponse? = null,
     val pad: LaunchNameResponse? = null,
     val mission: LaunchMissionResponse? = null,
+    val image: LaunchImageResponse? = null,
 )
 
 @Serializable
@@ -92,3 +95,9 @@ private data class LaunchNameResponse(val name: String? = null)
 
 @Serializable
 private data class LaunchMissionResponse(val description: String? = null)
+
+@Serializable
+private data class LaunchImageResponse(
+    @SerialName("image_url") val imageUrl: String? = null,
+    val credit: String? = null,
+)

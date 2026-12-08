@@ -8,4 +8,6 @@ class LaunchDetail(
     val launchServiceProviderName: String?,
     val padName: String?,
     val missionDescription: String?,
+    val imageUrl: String? = null,
+    val imageCredit: String? = null,
 )
