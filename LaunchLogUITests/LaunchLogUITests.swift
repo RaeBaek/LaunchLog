@@ -2,7 +2,7 @@
 //  LaunchLogUITests.swift
 //  LaunchLogUITests
 //
-//  Created by 백래훈 on 12/7/26.
+//  Created by 백래훈 on 12/8/26.
 //
 
 import XCTest
