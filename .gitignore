@@ -16,3 +16,7 @@ build/
 
 # Swift Package Manager build output
 .build/
+
+# Gradle and Kotlin project caches
+.gradle/
+.kotlin/
