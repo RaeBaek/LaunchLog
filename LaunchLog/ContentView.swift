@@ -5,12 +5,12 @@
 //  Created by 백래훈 on 12/7/26.
 //
 
+import Shared
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
+        Text(Greeting().message())
             .padding()
     }
 }
