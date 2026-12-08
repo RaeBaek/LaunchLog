@@ -5,7 +5,6 @@
 //  Created by 백래훈 on 12/7/26.
 //
 
-import Foundation
 import SwiftUI
 
 import Shared
@@ -37,21 +36,25 @@ struct ContentView: View {
                     ContentUnavailableView("발사 기록이 없어요", systemImage: "tray")
                 case .loaded(let launches):
                     List(launches, id: \.id) { launch in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(launch.name)
-                                .font(.headline)
+                        NavigationLink {
+                            LaunchDetailView(launchID: launch.id)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(launch.name)
+                                    .font(.headline)
 
-                            if let launchTime = launch.launchTime {
-                                Text(formattedLaunchTime(launchTime))
-                                    .foregroundStyle(.secondary)
-                            }
+                                if let launchTime = launch.launchTime {
+                                    Text(formattedLaunchTime(launchTime))
+                                        .foregroundStyle(.secondary)
+                                }
 
-                            if let status = launch.status {
-                                Text(status)
-                                    .foregroundStyle(.secondary)
+                                if let status = launch.status {
+                                    Text(status)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
+                            .padding(.vertical, 4)
                         }
-                        .padding(.vertical, 4)
                     }
                 case .failed:
                     ContentUnavailableView {
@@ -87,12 +90,6 @@ struct ContentView: View {
             guard !Task.isCancelled else { return }
             state = .failed
         }
-    }
-
-    private func formattedLaunchTime(_ value: String) -> String {
-        let date = (try? Date(value, strategy: .iso8601))
-            ?? (try? Date(value, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
-        return date?.formatted(date: .abbreviated, time: .shortened) ?? value
     }
 }
 
