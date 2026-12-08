@@ -1,5 +1,6 @@
 plugins {
     kotlin("multiplatform") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 // Kotlin/Native can mismatch Unicode-normalized paths when selecting KLIBs to export.
@@ -12,6 +13,19 @@ kotlin {
         target.binaries.framework {
             baseName = "Shared"
             isStatic = true
+        }
+    }
+
+    sourceSets {
+        val ktorVersion = "3.6.2"
+
+        commonMain.dependencies {
+            implementation("io.ktor:ktor-client-core:$ktorVersion")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+        }
+
+        iosMain.dependencies {
+            implementation("io.ktor:ktor-client-darwin:$ktorVersion")
         }
     }
 }
