@@ -23,7 +23,7 @@ final class LaunchLogUITests: XCTestCase {
         XCTAssertTrue(retryButton.exists)
         retryButton.tap()
 
-        let launch = app.staticTexts["LaunchLog UI Test Mission"]
+        let launch = app.descendants(matching: .any).matching(identifier: "LaunchLog UI Test Mission").firstMatch
         XCTAssertTrue(launch.waitForExistence(timeout: 10))
         XCTAssertFalse(error.exists)
     }
