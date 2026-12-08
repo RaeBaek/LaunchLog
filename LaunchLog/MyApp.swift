@@ -8,9 +8,11 @@
 import SwiftUI
 
 @main struct MyApp: App {
+    private let rootView = ContentView.makeRoot()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            rootView
         }
     }
 }
