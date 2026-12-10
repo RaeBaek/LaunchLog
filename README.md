@@ -8,7 +8,7 @@ LaunchLog는 최근 우주 발사 기록과 상세 정보를 보여주는 iPhone
 
 | 최근 발사 목록 | 발사 상세 |
 | :---: | :---: |
-| ![최근 발사 목록 화면](docs/images/launch-list.png) | ![대표 이미지가 포함된 발사 상세 화면](docs/images/launch-detail.png) |
+| <img src="https://github.com/user-attachments/assets/bfadc3d1-5bda-4d1a-bf52-ea2f10c399cb" width="220"/> | <img src="https://github.com/user-attachments/assets/f5a6d361-b483-4554-af3d-0cbef5f4cad9" width="220"/> |
 
 ## 주요 기능
 
